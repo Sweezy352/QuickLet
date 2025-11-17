@@ -27,7 +27,7 @@ CREATE TABLE IF NOT EXISTS decks(
     kit_id bigint references kit_decks(id)
 );
 
-CREATE TABLE IF NOT EXISTS flash_card(
+CREATE TABLE IF NOT EXISTS flash_cards(
     id bigserial primary key,
     word varchar not null,
     word_translation varchar,
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS flash_card(
 CREATE TABLE IF NOT EXISTS user_card_progress(
     id bigserial primary key,
     user_id bigint references users(id),   -- Кто учит
-    flash_card_id bigint references flash_card(id),--Что учит
+    flash_card_id bigint references flash_cards(id),--Что учит
     next_review_at timestamp with time zone not null default now(),
     correct_answers int default 0,
     UNIQUE (user_id, flash_card_id) -- Гарантирует что запись не будет повторяться
@@ -47,5 +47,5 @@ CREATE TABLE IF NOT EXISTS user_card_progress(
 CREATE TABLE IF NOT EXISTS picture_for_card(
     id bigserial primary key,
     file_name varchar not null,
-    flash_card_id bigint references flash_card(id)
+    flash_card_id bigint references flash_cards(id)
 );
